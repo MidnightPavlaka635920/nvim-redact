@@ -4,11 +4,15 @@ M.config = {
     char = "█",
 }
 
-function M.redact()
-    local start_pos = vim.fn.getpos("'<")
-    local end_pos = vim.fn.getpos("'>")
+function M.setup(opts)
+    M.config = vim.tbl_deep_extend(
+        "force",
+        M.config,
+        opts or {}
+    )
+end
 
-    local mode = vim.fn.visualmode()
+function M.redact(start_pos, end_pos, mode)
 
     if mode ~= "v" and mode ~= "V" and mode ~= "\22" then
         vim.notify("Unsupported visual mode: " .. vim.inspect(mode))
@@ -37,4 +41,5 @@ function M.redact()
         lines
     )
 end
-return M;
+
+return M
