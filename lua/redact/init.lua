@@ -8,10 +8,17 @@ function M.redact()
     local start_pos = vim.fn.getpos("'<")
     local end_pos = vim.fn.getpos("'>")
 
+    local mode = vim.fn.visualmode()
+
+    if mode ~= "v" and mode ~= "V" and mode ~= "\22" then
+        vim.notify("Unsupported visual mode: " .. vim.inspect(mode))
+        return
+    end
+
     local lines = vim.fn.getregion(
         start_pos,
         end_pos,
-        { type = vim.fn.visualmode() }
+        { type = mode }
     )
 
     for i, line in ipairs(lines) do
@@ -30,13 +37,3 @@ function M.redact()
         lines
     )
 end
-
-function M.setup(opts)
-    M.config = vim.tbl_deep_extend(
-        "force",
-        M.config,
-        opts or {}
-    )
-end
-
-return M
