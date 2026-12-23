@@ -36,4 +36,5 @@ function M.redact()
         end_pos[3],
         lines
     )
+    return M;
 end
